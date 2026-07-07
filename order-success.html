@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Order Placed • Sweet Crumbs Bakery</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&family=Pacifico&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <header>
+    <div class="container navbar">
+      <div class="brand">
+        <img src="images/logo.png" alt="Sweet Crumbs Logo" onerror="this.style.display='none'">
+        <div>
+          <div class="brand-text">Sweet Crumbs</div>
+          <div class="tag">Order confirmed</div>
+        </div>
+      </div>
+
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="index.html#menu">Shop more</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <section>
+    <div class="section-title">Thank you!</div>
+
+    <div class="container" style="max-width:900px">
+      <div class="card" style="padding:18px">
+        <h3>Your order has been placed.</h3>
+        <p class="muted" style="margin-top:10px">Order ID: <span id="orderId">—</span></p>
+        <p class="muted">Total paid (demo): ₹<span id="total">—</span></p>
+
+        <div class="form-actions" style="margin-top:14px">
+          <a href="index.html" class="btn">Back to Home</a>
+          <a href="index.html#menu" class="btn-outline">Order again</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    © 2025 Sweet Crumbs Bakery
+  </footer>
+
+  <script>
+    (function () {
+      const params = new URLSearchParams(window.location.search);
+      document.getElementById('orderId').textContent = params.get('orderId') || '—';
+      document.getElementById('total').textContent = params.get('total') || '—';
+    })();
+  </script>
+</body>
+
+</html>

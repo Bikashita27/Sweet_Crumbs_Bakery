@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Checkout • Sweet Crumbs Bakery</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&family=Pacifico&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <header>
+    <div class="container navbar">
+      <div class="brand">
+        <img src="images/logo.png" alt="Sweet Crumbs Logo" onerror="this.style.display='none'">
+        <div>
+          <div class="brand-text">Sweet Crumbs</div>
+          <div class="tag">Checkout</div>
+        </div>
+      </div>
+
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="#" id="logoutLink">Logout</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <section>
+    <div class="section-title">Payment</div>
+
+    <div class="container" style="max-width:900px">
+      <div class="card" style="padding:16px">
+        <h3 style="margin-bottom:10px">Order Summary</h3>
+        <div id="items"></div>
+
+        <div style="margin-top:14px;border-top:1px solid #f3efe9;padding-top:12px">
+          <div class="cart-total"><span>Subtotal</span><span id="subtotal">₹0</span></div>
+          <div class="cart-total"><span>GST (5%)</span><span id="gst">₹0</span></div>
+          <div class="cart-total"><span>Total</span><span id="total">₹0</span></div>
+        </div>
+
+        <p id="error" class="muted" style="display:none;color:#b00020;margin-top:10px"></p>
+
+        <div class="form-actions" style="margin-top:12px">
+          <button id="payBtn" class="btn" type="button">Pay (Demo)</button>
+          <a class="btn-outline" href="index.html">Continue shopping</a>
+        </div>
+      </div>
+
+      <div id="addressCard" class="card" style="padding:16px;margin-top:18px;display:none">
+        <h3 style="margin-bottom:10px">Delivery Address</h3>
+
+        <form id="addressForm">
+          <input type="text" id="fullName" placeholder="Full name" required>
+          <input type="tel" id="phone" placeholder="Phone" required>
+          <input type="text" id="line1" placeholder="Address line 1" required>
+          <input type="text" id="line2" placeholder="Address line 2 (optional)">
+          <input type="text" id="city" placeholder="City" required>
+          <input type="text" id="state" placeholder="State" required>
+          <input type="text" id="pincode" placeholder="Pincode" required>
+
+          <div class="form-actions">
+            <button id="placeOrderBtn" class="btn" type="submit">Place Order</button>
+            <button id="backBtn" class="btn-outline" type="button">Back</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    © 2025 Sweet Crumbs Bakery
+  </footer>
+
+  <script>
+    (function () {
+      const GST_RATE = 0.05;
+
+      const token = localStorage.getItem('sc_token');
+      if (!token) {
+        window.location.href = 'login.html?redirect=checkout.html';
+        return;
+      }
+
+      document.getElementById('logoutLink').addEventListener('click', function (e) {
+        e.preventDefault();
+        localStorage.removeItem('sc_token');
+        window.location.href = 'index.html';
+      });
+
+      const cart = JSON.parse(localStorage.getItem('sc_cart') || '[]');
+      const itemsEl = document.getElementById('items');
+      const errorEl = document.getElementById('error');
+
+      function showError(msg) {
+        errorEl.textContent = msg;
+        errorEl.style.display = 'block';
+      }
+
+      if (!Array.isArray(cart) || cart.length === 0) {
+        itemsEl.innerHTML = '<p class="muted">Your cart is empty.</p>';
+        document.getElementById('payBtn').disabled = true;
+        document.getElementById('payBtn').style.opacity = '0.6';
+        return;
+      }
+
+      const subtotal = Math.round(cart.reduce((s, i) => s + (Number(i.price) || 0) * (Number(i.qty) || 0), 0));
+      const gst = Math.round(subtotal * GST_RATE);
+      const total = subtotal + gst;
+
+      document.getElementById('subtotal').textContent = '₹' + subtotal;
+      document.getElementById('gst').textContent = '₹' + gst;
+      document.getElementById('total').textContent = '₹' + total;
+
+      // Render items
+      itemsEl.innerHTML = cart
+        .map(i => {
+          const line = Math.round((Number(i.price) || 0) * (Number(i.qty) || 0));
+          return `<div style="display:flex;justify-content:space-between;gap:12px;padding:6px 0;border-bottom:1px solid #f7f1ea">
+            <div style="flex:1"><strong>${i.name}</strong> <span class="muted">× ${i.qty}</span></div>
+            <div>₹${line}</div>
+          </div>`;
+        })
+        .join('');
+
+      const payBtn = document.getElementById('payBtn');
+      const addressCard = document.getElementById('addressCard');
+      const backBtn = document.getElementById('backBtn');
+
+      payBtn.addEventListener('click', function () {
+        addressCard.style.display = 'block';
+        payBtn.disabled = true;
+        payBtn.style.opacity = '0.6';
+        window.scrollTo({ top: addressCard.offsetTop - 90, behavior: 'smooth' });
+      });
+
+      backBtn.addEventListener('click', function () {
+        addressCard.style.display = 'none';
+        payBtn.disabled = false;
+        payBtn.style.opacity = '1';
+        errorEl.style.display = 'none';
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+
+      document.getElementById('addressForm').addEventListener('submit', function (e) {
+        e.preventDefault();
+        errorEl.style.display = 'none';
+
+        const address = {
+          fullName: document.getElementById('fullName').value.trim(),
+          phone: document.getElementById('phone').value.trim(),
+          line1: document.getElementById('line1').value.trim(),
+          line2: document.getElementById('line2').value.trim(),
+          city: document.getElementById('city').value.trim(),
+          state: document.getElementById('state').value.trim(),
+          pincode: document.getElementById('pincode').value.trim(),
+        };
+
+        // ===== DEMO ORDER CONFIRMATION =====
+        localStorage.removeItem('sc_cart');
+
+        window.location.href =
+          'order-success.html?total=' + encodeURIComponent(total);
+      });
+
+    })();
+
+  </script>
+</body>
+
+</html>

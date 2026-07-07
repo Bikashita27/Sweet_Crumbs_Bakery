@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Login • Sweet Crumbs Bakery</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&family=Pacifico&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <header>
+    <div class="container navbar">
+      <div class="brand">
+        <img src="images/logo.png" alt="Sweet Crumbs Logo" onerror="this.style.display='none'">
+        <div>
+          <div class="brand-text">Sweet Crumbs</div>
+          <div class="tag">Handcrafted daily • Fresh & local</div>
+        </div>
+      </div>
+
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="register.html">Register</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <section>
+    <div class="section-title">Login</div>
+
+    <div class="form-wrap">
+      <form id="loginForm">
+        <input type="email" id="email" placeholder="Email" required>
+        <input type="password" id="password" placeholder="Password" required>
+
+        <p id="error" class="muted" style="display:none;color:#b00020;margin-bottom:10px"></p>
+
+        <div class="form-actions">
+          <button type="submit" class="btn">Login</button>
+          <a class="btn-outline" href="register.html">Create account</a>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <footer>
+    © 2025 Sweet Crumbs Bakery
+  </footer>
+
+  <script>
+    (function () {
+      const params = new URLSearchParams(window.location.search);
+      const redirect = params.get('redirect') || 'index.html';
+
+      const form = document.getElementById('loginForm');
+      const errorEl = document.getElementById('error');
+
+      function showError(msg) {
+        errorEl.textContent = msg;
+        errorEl.style.display = 'block';
+      }
+
+      form.addEventListener('submit', async function (e) {
+        e.preventDefault();
+        errorEl.style.display = 'none';
+
+        const email = document.getElementById('email').value.trim();
+        const password = document.getElementById('password').value;
+
+        try {
+          const res = await fetch('/api/auth/login', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ email, password })
+          });
+
+          const data = await res.json().catch(() => ({}));
+          if (!res.ok) {
+            showError(data.error || 'Login failed');
+            return;
+          }
+
+          localStorage.setItem('sc_token', data.token);
+          window.location.href = redirect;
+        } catch (err) {
+          showError('Unable to reach server. Is it running?');
+        }
+      });
+    })();
+  </script>
+</body>
+
+</html>

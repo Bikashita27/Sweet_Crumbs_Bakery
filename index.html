@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Sweet Crumbs Bakery</title>
+  <!-- Social Media Preview (Open Graph) -->
+  <meta property="og:title" content="Sweet Crumbs Bakery">
+  <meta property="og:description" content="Handcrafted daily • Fresh & local bakery delights">
+  <meta property="og:image" content="https://yourwebsite.com/images/social-preview.jpg">
+  <meta property="og:url" content="https://yourwebsite.com">
+  <meta property="og:type" content="website">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Sweet Crumbs Bakery">
+  <meta name="twitter:description" content="Freshly baked breads, pastries & cakes">
+  <meta name="twitter:image" content="https://yourwebsite.com/images/social-preview.jpg">
+
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&family=Pacifico&display=swap"
+    rel="stylesheet">
+
+  <!-- External CSS -->
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <!-- Navigation -->
+  <header>
+    <div class="container navbar">
+      <div class="brand">
+        <img src="images/logo.png" alt="Sweet Crumbs Logo" onerror="this.style.display='none'">
+        <div>
+          <div class="brand-text">Sweet Crumbs</div>
+          <div class="tag">Handcrafted daily • Fresh & local</div>
+        </div>
+      </div>
+
+      <ul class="nav-links">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#menu">Menu</a></li>
+        <li><a href="#about">About</a></li>
+      </ul>
+      <!-- Account + Cart icons (navbar) -->
+      <div class="cart-wrapper" aria-live="polite">
+        <a href="account.html" class="account-icon" aria-label="Account">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M20 21a8 8 0 0 0-16 0" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+            <circle cx="12" cy="8" r="4" stroke="currentColor" stroke-width="1.5" />
+          </svg>
+        </a>
+
+        <button id="cartToggle" class="cart-icon" aria-label="Open cart" aria-haspopup="dialog" aria-expanded="false">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M3 3h2l.4 2M7 13h10l3-8H6.4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+              stroke-linejoin="round" />
+            <circle cx="10" cy="20" r="1.5" fill="currentColor" />
+            <circle cx="18" cy="20" r="1.5" fill="currentColor" />
+          </svg>
+          <span id="cartCount" class="cart-count" aria-hidden="true">0</span>
+        </button>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section id="home" class="hero">
+    <div class="hero-card">
+      <h1>Freshly Baked. Thoughtfully Made.</h1>
+      <p>
+        Every morning we bake breads, pastries and cakes using traditional
+        techniques and fresh local ingredients.
+      </p>
+      <div class="hero-buttons">
+        <a href="#menu" class="btn">Explore Menu</a>
+        <a href="#about" class="btn-outline">About Us</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Menu Section -->
+  <section id="menu">
+    <div class="section-title">Our Menu</div>
+
+    <div class="menu-grid">
+      <div class="card">
+        <img src="images/cake.jpg" class="thumb" alt="Chocolate Cake">
+        <div class="body">
+          <h3>Chocolate Cake</h3>
+          <p>Rich and moist with chocolate ganache.</p>
+          <div class="price">₹ 650</div>
+
+          <button class="add-to-cart" data-name="Chocolate Cake" data-price="650" data-img="images/cake.jpg"
+            aria-label="Add Chocolate Cake to cart">
+            Add to Cart
+          </button>
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="images/tart.jpg" class="thumb" alt="Strawberry Tart">
+        <div class="body">
+          <h3>Strawberry Tart</h3>
+          <p>Flaky tart filled with cream and berries.</p>
+          <div class="price">₹ 220</div>
+
+          <button class="add-to-cart" data-name="Strawberry Tart" data-price="220" data-img="images/tart.jpg"
+            aria-label="Add Strawberry Tart to cart">
+            Add to Cart
+          </button>
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="images/macaroons.jpg" class="thumb" alt="Macaroons">
+        <div class="body">
+          <h3>Macaroons</h3>
+          <p>Soft, chewy macaroons with delightful flavors.</p>
+          <div class="price">₹ 80</div>
+          <button class="add-to-cart" data-name="Macaroons" data-price="80" data-img="images/macaroons.jpg"
+            aria-label="Add Macaroons to cart">
+            Add to Cart
+          </button>
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="images/croissant.jpg" class="thumb" alt="Croissant">
+        <div class="body">
+          <h3>Croissant</h3>
+          <p>Flaky, buttery croissant perfect for breakfast.</p>
+          <div class="price">₹ 90</div>
+          <button class="add-to-cart" data-name="Croissant" data-price="90" data-img="images/croissant.jpg"
+            aria-label="Add Croissant to cart">
+            Add to Cart
+          </button>
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="images/scone.jpg" class="thumb" alt="Scone">
+        <div class="body">
+          <h3>Scone</h3>
+          <p>Buttery scone, great with jam and tea.</p>
+          <div class="price">₹ 85</div>
+          <button class="add-to-cart" data-name="Scone" data-price="85" data-img="images/scone.jpg"
+            aria-label="Add Scone to cart">
+            Add to Cart
+          </button>
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="images/pastry.jpg" class="thumb" alt="Pastry">
+        <div class="body">
+          <h3>Pastry</h3>
+          <p>Warm, flaky, and disappearing fast.</p>
+          <div class="price">₹ 220</div>
+          <button class="add-to-cart" data-name="Pastry" data-price="220" data-img="images/pastry.jpg"
+            aria-label="Add Pastry to cart">
+            Add to Cart
+          </button>
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="images/bento.jpg" class="thumb" alt="Bento Cakes">
+        <div class="body">
+          <h3>Bento Cakes</h3>
+          <p>Personal-sized, creatively designed mini-cakes.</p>
+          <div class="price">₹ 250</div>
+          <button class="add-to-cart" data-name="Bento Cakes" data-price="250" data-img="images/bento.jpg"
+            aria-label="Add Bento Cakes to cart">
+            Add to Cart
+          </button>
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="images/cheesecake.jpg" class="thumb" alt="Cheesecake">
+        <div class="body">
+          <h3>Cheesecakes</h3>
+          <p>Heavenly, varied, baked cheesecakes available.</p>
+          <div class="price">₹ 250</div>
+          <button class="add-to-cart" data-name="Cheesecakes" data-price="250" data-img="images/cheesecake.jpg"
+            aria-label="Add Cheesecakes to cart">
+            Add to Cart
+          </button>
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="images/brownie.jpg" class="thumb" alt="Brownie">
+        <div class="body">
+          <h3>Brownie</h3>
+          <p>Hot and fudgy chocolate brownie.</p>
+          <div class="price">₹ 75</div>
+          <button class="add-to-cart" data-name="Brownie" data-price="75" data-img="images/brownie.jpg"
+            aria-label="Add Brownie to cart">
+            Add to Cart
+          </button>
+        </div>
+      </div>
+
+      <!-- Cookies card with flavor select + preview -->
+      <div class="card" data-category="Cookies">
+        <img src="images/cookies.jpg" class="thumb preview-img" alt="Cookies">
+        <div class="body">
+          <div>
+            <h3>Chocolate Chip Cookies</h3>
+            <p>Soft, chewy cookies loaded with chocolate chips.
+            <div class="price">₹ 180</div>
+
+            <button class="add-to-cart" data-name="Cookies" data-price="180" data-img="images/cookies_chocolate.jpg"
+              data-subcat="Cookies">
+              Add to Cart
+            </button>
+          </div>
+        </div>
+      </div>
+
+
+      <div class="card">
+        <img src="images/hot.jpg" class="thumb" alt="Hot Chocolate">
+        <div class="body">
+          <h3>Hot Chocolate</h3>
+          <p>Rich and creamy hot chocolate, perfect for chilly days.</p>
+          <div class="price">₹ 220</div>
+          <button class="add-to-cart" data-name="Hot Chocolate" data-price="220" data-img="images/hot.jpg"
+            aria-label="Add Hot Chocolate to cart">
+            Add to Cart
+          </button>
+        </div>
+      </div>
+    </div>
+
+  </section>
+  <!-- Bread of the Month Subscription -->
+  <section id="subscription" style="padding:50px 0;background:#faf7f2">
+    <div class="section-title">🍞 Bread of the Month</div>
+
+    <div style="max-width:520px;margin:0 auto;background:#fff;padding:25px;border-radius:12px">
+
+      <h3 style="margin-bottom:10px">Monthly Bread Subscription</h3>
+      <p style="color:#666;margin-bottom:20px">
+        Get our chef’s special freshly baked bread delivered every month.
+      </p>
+
+      <!-- Duration -->
+      <label>Subscription Duration</label>
+      <select id="subDuration" style="width:100%;padding:10px;margin:8px 0 15px">
+        <option value="1">1 Month – ₹350</option>
+      </select>
+      <button class="add-to-cart btn" data-name="Bread Subscription (1 Month)" data-price="350" data-img="images/bread.jpg"
+        style="width:100%">
+        Add Subscription to Cart
+      </button>
+
+    </div>
+  </section>
+
+
+
+
+  <!-- Delivery / Pickup Selection -->
+  <section id="orderType" style="padding:40px 0;background:#fff;text-align:left">
+    <div style="max-width:500px;margin:0 auto">
+
+      <div style="display:flex;flex-direction:column;gap:10px">
+
+        <label style="display:flex;align-items:center;gap:10px">
+          <input type="radio" name="orderType" value="delivery" checked>
+          Home Delivery
+        </label>
+
+        <label style="display:flex;align-items:center;gap:10px">
+          <input type="radio" name="orderType" value="pickup">
+          Store Pickup
+        </label>
+
+      </div>
+
+      <div id="deliveryForm" style="margin-top:15px">
+        <input type="text" placeholder="City" style="width:100%;padding:10px;margin-bottom:10px">
+        <input type="text" placeholder="Pincode" style="width:100%;padding:10px">
+      </div>
+
+    </div>
+  </section>
+
+  <!-- About -->
+  <section id="about" class="about">
+    <div class="section-title">About Us</div>
+    <div class="content">
+      <p>
+        Born in the heart of Bengaluru in 2025, Sweet Crumbs began as a small dream fueled by warm ovens and even
+        warmer intentions. What started with a handful of handcrafted recipes soon became a citywide favorite, as
+        word spread about our soft breads, indulgent desserts, and uncompromising quality. Inspired by Bengaluru’s
+        vibrant culture and fast-moving spirit, we blended tradition with modern flavors, baking each batch with
+        patience, precision, and a little bit of love. As the city embraced us, we grew—one crumb, one smile, and
+        one loyal customer at a time—into the bakery we proudly are today.
+      </p>
+    </div>
+  </section>
+
+
+
+
+  <footer style="text-align:center;padding:25px;background:#2b2b2b;color:#fff">
+
+    <div style="margin-bottom:12px">
+      <a href="https://www.instagram.com/" target="_blank" aria-label="Instagram"
+        style="margin:0 10px;color:#fff;text-decoration:none;font-size:18px">
+        Instagram
+      </a>
+
+      <a href="https://www.facebook.com/" target="_blank" aria-label="Facebook"
+        style="margin:0 10px;color:#fff;text-decoration:none;font-size:18px">
+        Facebook
+      </a>
+
+      <a href="https://twitter.com/" target="_blank" aria-label="Twitter"
+        style="margin:0 10px;color:#fff;text-decoration:none;font-size:18px">
+        X (Twitter)
+      </a>
+    </div>
+
+    <div style="font-size:14px">
+      © 2025 Sweet Crumbs Bakery • Baked with ❤️ BBB
+    </div>
+  </footer>
+  <section style="text-align:center;padding:30px 0;background:#faf7f2">
+    <p style="margin-bottom:10px;font-weight:500">Share Sweet Crumbs with friends</p>
+
+    <a href="https://www.facebook.com/sharer/sharer.php?u=https://yourwebsite.com" target="_blank"
+      style="margin:0 8px">Facebook</a>
+
+    <a href="https://twitter.com/intent/tweet?url=https://yourwebsite.com&text=Check%20out%20Sweet%20Crumbs%20Bakery!"
+      target="_blank" style="margin:0 8px">Twitter</a>
+
+    <a href="https://wa.me/?text=Check%20out%20Sweet%20Crumbs%20Bakery%20https://yourwebsite.com" target="_blank"
+      style="margin:0 8px">WhatsApp</a>
+  </section>
+
+
+
+  <!-- External JS -->
+  <!-- ================= CONTACT INFO (ADDED) ================= -->
+  <section id="contact" style="padding:50px 0;background:#faf7f2">
+    <div class="section-title">Contact Us</div>
+
+    <div style="max-width:800px;margin:auto;background:#fff;padding:25px;border-radius:12px">
+
+      <p><strong>📍 Address:</strong><br>
+        Sweet Crumbs Bakery, Indiranagar, Bengaluru – 560038
+      </p>
+
+      <p><strong>📞 Phone:</strong>
+        <a href="tel:+919876543210">+91 98765 43210</a>
+      </p>
+
+      <p><strong>📧 Email:</strong>
+        <a href="mailto:sweetcrumbsbakery@gmail.com">sweetcrumbsbakery@gmail.com</a>
+      </p>
+
+      <p><strong>🕒 Hours:</strong><br>
+        Mon – Sun: 8:00 AM – 9:00 PM
+      </p>
+
+      <iframe src="https://www.google.com/maps?q=Indiranagar,Bangalore&output=embed" width="100%" height="300"
+        style="border:0;margin-top:15px">
+      </iframe>
+    </div>
+  </section>
+
+  <!-- ================= SHARE ================= -->
+  <section style="text-align:center;padding:30px;background:#faf7f2">
+    <p>Share Sweet Crumbs with friends</p>
+    <a href="#">Facebook</a> | <a href="#">Twitter</a> | <a href="#">WhatsApp</a>
+  </section>
+
+  <!-- ================= FOOTER ================= -->
+  <footer style="text-align:center;padding:25px;background:#2b2b2b;color:#fff">
+    <a href="#">Instagram</a> | <a href="#">Facebook</a> | <a href="#">X</a>
+    <p>© 2025 Sweet Crumbs Bakery • Baked with ❤️ BB</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+
+</html>

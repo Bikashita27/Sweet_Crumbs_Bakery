@@ -1,0 +1,29 @@
+[
+  {
+    "id": "a45fcdd7-fac4-443a-a29d-0b8d5f91276c",
+    "userId": "4b3c2b36-15d3-40ee-a6fe-c3a73ddd29d4",
+    "items": [
+      {
+        "name": "Chocolate Cake",
+        "price": 650,
+        "qty": 1,
+        "img": "images/cake.jpg"
+      }
+    ],
+    "subtotal": 650,
+    "gstRate": 0.05,
+    "gstAmount": 33,
+    "total": 683,
+    "address": {
+      "fullName": "File User",
+      "phone": "9999999999",
+      "line1": "123 Main St",
+      "city": "Kolkata",
+      "state": "WB",
+      "pincode": "700001"
+    },
+    "status": "placed",
+    "createdAt": "2025-12-19T08:45:15.698Z",
+    "updatedAt": "2025-12-19T08:45:15.698Z"
+  }
+]

@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Register • Sweet Crumbs Bakery</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&family=Pacifico&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <header>
+    <div class="container navbar">
+      <div class="brand">
+        <img src="images/logo.png" alt="Sweet Crumbs Logo" onerror="this.style.display='none'">
+        <div>
+          <div class="brand-text">Sweet Crumbs</div>
+          <div class="tag">Handcrafted daily • Fresh & local</div>
+        </div>
+      </div>
+
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="login.html">Login</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <section>
+    <div class="section-title">Create Account</div>
+
+    <div class="form-wrap">
+      <form id="registerForm" action="javascript:void(0);">
+
+
+        <input type="text" id="name" placeholder="Full name" required>
+        <input type="email" id="email" placeholder="Email" required>
+        <input type="password" id="password" placeholder="Password" required>
+
+        <p id="error" class="muted" style="display:none;color:#b00020;margin-bottom:10px"></p>
+
+        <div class="form-actions">
+          <button type="submit">Register</button>
+
+          <a class="btn-outline" href="login.html">Already have an account?</a>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <footer>
+    © 2025 Sweet Crumbs Bakery
+  </footer>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      const form = document.getElementById('registerForm');
+      const errorEl = document.getElementById('error');
+
+      form.addEventListener('submit', async function (e) {
+        e.preventDefault(); // 🔥 MOST IMPORTANT LINE
+
+        const name = document.getElementById('name').value.trim();
+        const email = document.getElementById('email').value.trim();
+        const password = document.getElementById('password').value;
+
+        try {
+          const res = await fetch('http://localhost:3000/api/auth/register', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ name, email, password })
+          });
+
+          const data = await res.json();
+
+          if (!res.ok) {
+            errorEl.textContent = data.error || 'Registration failed';
+            errorEl.style.display = 'block';
+            return;
+          }
+
+          alert('Registration successful!');
+          window.location.href = 'index.html';
+
+        } catch (err) {
+          errorEl.textContent = 'Unable to reach server';
+          errorEl.style.display = 'block';
+        }
+      });
+    });
+  </script>
+
+
+</html>

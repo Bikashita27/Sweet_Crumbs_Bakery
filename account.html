@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>My Account • Sweet Crumbs Bakery</title>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&family=Pacifico&display=swap"
+    rel="stylesheet">
+
+  <!-- External CSS -->
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <header>
+    <div class="container navbar">
+      <div class="brand">
+        <img src="images/logo.png" alt="Sweet Crumbs Logo" onerror="this.style.display='none'">
+        <div>
+          <div class="brand-text">Sweet Crumbs</div>
+          <div class="tag">My account</div>
+        </div>
+      </div>
+
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="index.html#menu">Menu</a></li>
+        <li><a href="#" id="logoutLink">Logout</a></li>
+      </ul>
+
+      <div class="cart-wrapper" aria-live="polite">
+        <a href="account.html" class="account-icon" aria-label="Account">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M20 21a8 8 0 0 0-16 0" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+            <circle cx="12" cy="8" r="4" stroke="currentColor" stroke-width="1.5" />
+          </svg>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <section>
+    <div class="section-title">Account</div>
+
+    <div class="account-grid">
+      <!-- Profile card -->
+      <div class="card">
+        <div class="body">
+          <h3 style="margin-bottom: 10px">Profile</h3>
+
+          <p class="muted" style="margin-bottom:8px">Your details</p>
+
+          <div class="order-row">
+            <div><strong>Name</strong></div>
+            <div id="userName" class="muted">—</div>
+          </div>
+          <div class="order-row">
+            <div><strong>Email</strong></div>
+            <div id="userEmail" class="muted">—</div>
+          </div>
+          <div class="order-row">
+            <div><strong>Password</strong></div>
+            <div class="muted">•••••••• (hidden)</div>
+          </div>
+
+          <p class="muted" style="margin-top:12px">
+            Note: For security, passwords are never shown.
+          </p>
+
+          <div class="form-actions" style="margin-top:12px">
+            <a href="index.html#menu" class="btn">Shop Now</a>
+            <button class="btn-outline" id="logoutBtn" type="button">Logout</button>
+          </div>
+
+          <p id="profileError" class="muted" style="display:none;color:#b00020;margin-top:10px"></p>
+        </div>
+      </div>
+
+      <!-- Orders card -->
+      <div class="card">
+        <div class="body">
+          <h3 style="margin-bottom: 10px">My Orders</h3>
+          <p class="muted" style="margin-bottom:12px">Recent orders placed from this account</p>
+
+          <div id="orders"></div>
+
+          <p id="ordersError" class="muted" style="display:none;color:#b00020;margin-top:10px"></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    © 2025 Sweet Crumbs Bakery
+  </footer>
+
+  <script>
+    (function () {
+      const token = localStorage.getItem('sc_token');
+      if (!token) {
+        window.location.href = 'login.html?redirect=account.html';
+        return;
+      }
+
+      const profileError = document.getElementById('profileError');
+      const ordersError = document.getElementById('ordersError');
+
+      function show(el, msg) {
+        el.textContent = msg;
+        el.style.display = 'block';
+      }
+
+      function logout() {
+        localStorage.removeItem('sc_token');
+        window.location.href = 'index.html';
+      }
+
+      document.getElementById('logoutLink').addEventListener('click', function (e) {
+        e.preventDefault();
+        logout();
+      });
+      document.getElementById('logoutBtn').addEventListener('click', logout);
+
+      async function fetchJson(url) {
+        const res = await fetch(url, {
+          headers: {
+            'Authorization': 'Bearer ' + token,
+          }
+        });
+
+        if (res.status === 401) {
+          logout();
+          return null;
+        }
+
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) {
+          throw new Error(data.error || 'Request failed');
+        }
+        return data;
+      }
+
+      function formatDate(iso) {
+        try {
+          const d = new Date(iso);
+          return d.toLocaleString();
+        } catch (e) {
+          return iso || '';
+        }
+      }
+
+      function renderOrders(orders) {
+        const container = document.getElementById('orders');
+
+        if (!orders || orders.length === 0) {
+          container.innerHTML = '<p class="muted">No orders yet. Add items to cart and checkout to place your first order.</p>';
+          return;
+        }
+
+        container.innerHTML = orders.map((o) => {
+          const items = (o.items || [])
+            .map((it) => `${it.name} × ${it.qty}`)
+            .join(', ');
+
+          return `
+            <div style="padding: 10px 0; border-bottom: 1px solid #f3efe9;">
+              <div style="display:flex;justify-content:space-between;gap:12px;align-items:flex-start;">
+                <div>
+                  <div><strong>Order</strong> <span class="muted">#${(o._id || o.id || '').slice(0, 8)}</span></div>
+                  <div class="muted" style="margin-top:4px">${formatDate(o.createdAt)}</div>
+                </div>
+                <div style="text-align:right">
+                  <div style="font-weight:700;color:var(--primary)">₹ ${o.total}</div>
+                  <div class="muted" style="margin-top:4px">GST: ₹ ${o.gstAmount}</div>
+                </div>
+              </div>
+              <div class="muted" style="margin-top:8px">${items}</div>
+              <div class="muted" style="margin-top:6px">Deliver to: ${o.address && o.address.city ? o.address.city : ''} ${o.address && o.address.pincode ? ('- ' + o.address.pincode) : ''}</div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      (async function init() {
+        try {
+          const me = await fetchJson('/api/auth/me');
+          if (me && me.user) {
+            document.getElementById('userName').textContent = me.user.name || '—';
+            document.getElementById('userEmail').textContent = me.user.email || '—';
+          }
+        } catch (err) {
+          show(profileError, err.message || 'Failed to load profile');
+        }
+
+        try {
+          const res = await fetchJson('/api/orders/me');
+          renderOrders(res ? res.orders : []);
+        } catch (err) {
+          show(ordersError, err.message || 'Failed to load orders');
+        }
+      })();
+    })();
+  </script>
+</body>
+
+</html>
